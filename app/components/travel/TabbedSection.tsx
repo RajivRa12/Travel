@@ -66,12 +66,17 @@ export default function TabbedSection({ hotels, tours, experiences }: TabbedSect
             {tours.map((tour, index) => (
               <TourCard
                 key={index}
-                title={tour.title}
-                duration={tour.duration}
-                price={tour.price}
-                rating={tour.rating}
+                id={`tour-${index}`}
+                name={tour.title || tour.name || "Tour"}
+                destination={tour.destination || tour.location || "Destination"}
+                duration={tour.duration || "N/A"}
+                price={tour.price || "₹0"}
+                rating={tour.rating || "0"}
+                reviews={tour.reviews || 0}
                 image={tour.image}
                 href={tour.href}
+                category={tour.category}
+                highlights={tour.highlights}
               />
             ))}
           </div>

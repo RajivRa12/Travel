@@ -30,7 +30,7 @@ export default function AdvancedFilters({ onFilterChange }: AdvancedFiltersProps
   const locations = ["Goa", "Kerala", "Rajasthan", "Himachal Pradesh", "Bangkok", "Paris", "Tokyo"];
 
   const handlePriceChange = (min: number, max: number) => {
-    const newFilters = { ...filters, priceRange: [min, max] };
+    const newFilters = { ...filters, priceRange: [min, max] as [number, number] };
     setFilters(newFilters);
     onFilterChange(newFilters);
   };

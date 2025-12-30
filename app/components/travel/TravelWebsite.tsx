@@ -1,7 +1,7 @@
 "use client";
 import HeroSection from "./HeroSection";
 import DestinationCard from "./DestinationCard";
-import { FilterSidebar } from "./FilterSidebar";
+import FilterSidebar from "./FilterSidebar";
 import TourCard from "./TourCard";
 import HotelCard from "./HotelCard";
 import FoodCard from "./FoodCard";
@@ -226,11 +226,15 @@ export default function TravelWebsite() {
             {tours.map((tour, index) => (
               <TourCard
                 key={index}
-                title={tour.title}
+                id={`tour-${index}`}
+                name={tour.title}
+                destination="Destination"
                 duration={tour.duration}
                 price={tour.price}
                 rating={tour.rating}
+                reviews={0}
                 image={tour.image}
+                href="#"
               />
             ))}
           </div>

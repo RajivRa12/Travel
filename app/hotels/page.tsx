@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import GoaStyleHeader from "../components/travel/GoaStyleHeader";
 import MobileBottomNav from "../components/travel/MobileBottomNav";
@@ -16,7 +16,7 @@ import { hotels } from "../data/mockData";
 
 type ViewMode = "grid" | "list" | "map";
 
-export default function HotelsPage() {
+function HotelsContent() {
   const searchParams = useSearchParams();
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [filters, setFilters] = useState<any>(null);
@@ -146,6 +146,24 @@ export default function HotelsPage() {
       <Footer quickLinks={quickLinks} supportLinks={supportLinks} />
       <MobileBottomNav />
     </div>
+  );
+}
+
+export default function HotelsPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gray-50 pb-20 lg:pb-0">
+        <GoaStyleHeader />
+        <div className="pt-16 flex items-center justify-center min-h-[60vh]">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading...</p>
+          </div>
+        </div>
+      </div>
+    }>
+      <HotelsContent />
+    </Suspense>
   );
 }
 
